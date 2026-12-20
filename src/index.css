@@ -3,3 +3,17 @@
 @tailwind utilities;
 body{margin:0;background:#07070C;font-family:system-ui,sans-serif}
 main p:not([class*="text-center"]):not([class*="text-right"]) { text-align: justify; hyphens: auto; -webkit-hyphens: auto }
+
+/* == PATCH-AFFICHAGE v1 == */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media screen{
+html header.fixed.h-14{height:calc(3.5rem + var(--sat));padding-top:var(--sat)}
+html main.pt-14{padding-top:calc(3.5rem + var(--sat))}
+html .fixed.top-14{top:calc(3.5rem + var(--sat))}
+html .fixed.top-16{top:calc(4rem + var(--sat))}
+html .fixed.top-0.z-50{padding-top:var(--sat)}
+html .fixed.bottom-24{bottom:calc(6rem + var(--sab))}
+}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)}}
+
